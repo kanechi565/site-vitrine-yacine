@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+</head>
+<body style="font-family: Arial, sans-serif; padding: 20px;">
+  <h2>Nouveau message de contact</h2>
+
+  <p><strong>Nom :</strong> <%= @name %></p>
+  <p><strong>Email :</strong> <%= @email %></p>
+  <p><strong>Sujet :</strong> <%= @subject %></p>
+
+  <h3>Message :</h3>
+  <p><%= simple_format(@message) %></p>
+
+  <hr>
+  <p style="color: #666; font-size: 12px;">
+    Pour répondre, utilisez l'adresse : <%= @email %>
+  </p>
+</body>
+</html>

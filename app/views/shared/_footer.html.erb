@@ -1,0 +1,77 @@
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__content">
+
+      <!-- Section À propos -->
+      <div class="footer__section">
+        <h3 class="footer__title">Yacine</h3>
+        <p class="footer__text">Photographe spécialisé en sport et paysage basé à Nantes</p>
+
+        <!-- Réseaux sociaux -->
+        <div class="footer__social">
+          <a href="https://instagram.com/yacine" target="_blank" class="social-icon" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+            <span class="social-tooltip">Instagram</span>
+          </a>
+
+          <a href="https://facebook.com/yacine" target="_blank" class="social-icon" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+            <span class="social-tooltip">Facebook</span>
+          </a>
+
+          <a href="https://twitter.com/yacine" target="_blank" class="social-icon" aria-label="Twitter">
+            <i class="fa-brands fa-x-twitter"></i>
+            <span class="social-tooltip">Twitter</span>
+          </a>
+
+          <a href="https://linkedin.com/in/yacine" target="_blank" class="social-icon" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+            <span class="social-tooltip">LinkedIn</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Section Navigation -->
+      <div class="footer__section">
+        <h3 class="footer__title">Navigation</h3>
+        <ul class="footer__links">
+          <li><%= link_to "Accueil", root_path, class: "footer__link" %></li>
+          <li><%= link_to "Portfolio", portfolio_path, class: "footer__link" %></li>
+          <li><%= link_to "À propos", about_path, class: "footer__link" %></li>
+          <li><%= link_to "Services", services_path, class: "footer__link" %></li>
+          <li><%= link_to "Contact", contact_path, class: "footer__link" %></li>
+        </ul>
+      </div>
+
+      <!-- Section Contact -->
+      <div class="footer__section">
+        <h3 class="footer__title">Contact</h3>
+        <ul class="footer__contact">
+          <li>
+            <i class="fa-solid fa-envelope"></i>
+            <span class="footer__link">
+              yacine@example.com
+            </span>
+          </li>
+          <li>
+            <i class="fa-solid fa-phone"></i>
+            <span class="footer__link">
+              +33 6 12 34 56 78
+            </span>
+          </li>
+          <li>
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Vendée, France</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Copyright -->
+    <div class="footer__bottom">
+      <p>© <%= Time.current.year %> Yacine Photographe. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>

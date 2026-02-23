@@ -1,0 +1,116 @@
+.portfolio-page {
+  min-height: 100vh;
+  background-color:#2C2C2C;
+  color: #fff;
+  padding: 80px 20px 40px;
+}
+
+.portfolio-header {
+  text-align: center;
+  margin-bottom: 60px;
+  margin-top: 40px;
+
+  h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 48px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: white;
+    margin-top: 80px;
+  }
+}
+
+.portfolio-filters {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 60px;
+
+  .filter-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #A89F91;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    position: relative;
+
+    &:hover {
+      color: #F5F0E8;
+    }
+
+    &.active {
+      color: white;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background-color: white;
+      }
+    }
+  }
+}
+
+.portfolio-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  .gallery-item {
+    overflow: hidden;
+    background-color: #111;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+
+    &.hidden {
+      display: none;
+    }
+
+    .gallery-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .portfolio-page {
+    padding: 60px 15px 30px;
+  }
+
+  .portfolio-header h1 {
+    font-size: 32px;
+  }
+
+  .portfolio-filters {
+    gap: 20px;
+    flex-wrap: wrap;
+
+    .filter-btn {
+      font-size: 12px;
+    }
+  }
+
+  .portfolio-gallery {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+  }
+}

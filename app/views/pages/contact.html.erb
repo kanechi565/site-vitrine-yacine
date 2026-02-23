@@ -1,0 +1,63 @@
+<% if notice %>
+  <p style="color: green;"><%= notice %></p>
+<% end %>
+<div class="contact-container">
+  <div class="contact-content">
+    <div class="contact-header">
+      <h1>Contact</h1>
+      <p>Pour toute demande de collaboration ou de renseignement</p>
+    </div>
+
+    <div class="contact-layout">
+      <!-- Formulaire -->
+      <div class="contact-form-wrapper">
+        <%= form_with url: contact_path, method: :post, local: true, class: "contact-form" do |f| %>
+          <div class="form-group">
+            <%= f.label :name, "Nom" %>
+            <%= f.text_field :name, required: true, placeholder: "Votre nom" %>
+          </div>
+
+          <div class="form-group">
+            <%= f.label :email, "Email" %>
+            <%= f.email_field :email, required: true, placeholder: "votre@email.com" %>
+          </div>
+
+          <div class="form-group">
+            <%= f.label :subject, "Sujet" %>
+            <%= f.text_field :subject, placeholder: "Objet de votre message" %>
+          </div>
+
+          <div class="form-group">
+            <%= f.label :message, "Message" %>
+            <%= f.text_area :message, required: true, rows: 6, placeholder: "Votre message..." %>
+          </div>
+
+          <%= f.submit "Envoyer", class: "btn-submit" %>
+        <% end %>
+      </div>
+
+      <!-- Informations -->
+      <div class="contact-info">
+        <div class="info-item">
+          <h3>Email</h3>
+          <a href="mailto:yac.nachat@gmail.com">yac.nachat@gmail.com</a>
+        </div>
+
+        <div class="info-item">
+          <h3>Téléphone</h3>
+          <a href="tel:+33600000000">06 00 00 00 00</a>
+        </div>
+
+        <div class="info-item">
+          <h3>Localisation</h3>
+          <p>Vendée, France</p>
+        </div>
+
+        <div class="info-item">
+          <h3>Réseaux</h3>
+          <a href="https://instagram.com/yacine" target="_blank">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

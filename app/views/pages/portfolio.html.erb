@@ -1,0 +1,31 @@
+<div class="portfolio-page">
+  <div class="portfolio-header">
+    <h1>Portfolio</h1>
+  </div>
+
+  <div class="portfolio-filters">
+    <button class="filter-btn" data-filter="gallery_paysage">Paysage</button>
+    <button class="filter-btn" data-filter="gallery_sport">Sport</button>
+    <button class="filter-btn" data-filter="gallery_video">Video</button>
+  </div>
+
+  <div class="portfolio-gallery" data-controller="portfolio-filter lightbox">
+    <% @photos.each do |photo| %>
+      <div class="gallery-item" data-category="<%= photo.category %>">
+        <%= image_tag photo.image,
+            alt: photo.alt_text,
+            class: "gallery-image",
+            loading: "lazy",
+            data: { action: "click->lightbox#open", image_url: url_for(photo.image)} %>
+      </div>
+    <% end %>
+    <div data-lightbox-target="modal" class="lightbox-modal hidden">
+      <div class="lightbox-overlay" data-action="click->lightbox#close"></div>
+      <button class="lightbox-close" data-action="click->lightbox#close">×</button>
+      <div class="lightbox-content">
+        <img data-lightbox-target="image" src="" alt="Photo en grand" class="lightbox-image">
+        <p data-lightbox-target="caption" class="lightbox-caption"></p>
+      </div>
+    </div>
+  </div>
+</div>
