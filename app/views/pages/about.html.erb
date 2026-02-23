@@ -1,0 +1,105 @@
+<div class="about-container">
+
+  <!-- Wrapper hero : about-header + about-portrait côte à côte -->
+  <div class="about-hero-wrapper">
+
+    <!-- INTRODUCTION -->
+    <div class="about-header">
+      <h1 class="about-title">
+        Photographe
+        <em>de l'instant.</em>
+      </h1>
+      <p class="about-intro">Photographe sportif et paysagiste basé à Nantes, je capture l'émotion brute des instants décisifs. Que ce soit l'intensité d'un match ou la sérénité d'un paysage, mon objectif est de raconter des histoires visuelles qui touchent.</p>
+    </div>
+
+    <!-- PHOTO PORTRAIT -->
+    <div class="about-portrait">
+      <% profile_photo = Photo.profile.first %>
+      <% if profile_photo&.image&.attached? %>
+        <%= image_tag profile_photo.image,
+            alt: profile_photo.alt_text,
+            class: "about-img" %>
+      <% end %>
+    </div>
+
+  </div>
+
+  <!-- CE QUE JE SUIS -->
+  <div class="about-section">
+    <h2 class="about-h2">Ce que je suis</h2>
+    <p class="about-text">Passionné de sport depuis toujours, j'ai trouvé dans la photographie le moyen parfait de fusionner mes deux amours : l'action et l'art. Chaque instant capturé est une émotion figée dans le temps, un moment que personne d'autre ne pourra revivre exactement de la même manière.</p>
+    <p class="about-text">Mon approche photographique repose sur l'authenticité. Je ne cherche pas à créer des images artificielles, mais à révéler la beauté naturelle de ce qui m'entoure, qu'il s'agisse d'un sportif en plein effort ou d'un lever de soleil sur la côte atlantique.</p>
+  </div>
+
+  <!-- GALERIE PHOTOS TRAVAIL -->
+  <div class="about-gallery">
+    <div class="about-grid">
+      <div class="about-item">
+        <% sport_photo = Photo.gallery_sport.first %>
+        <% if sport_photo&.image&.attached? %>
+          <%= image_tag sport_photo.image,
+              alt: sport_photo.alt_text,
+              class: "about-work" %>
+        <% end %>
+        <p class="about-label">Photographie sportive</p>
+      </div>
+      <div class="about-item">
+        <% landscape_photo = Photo.gallery_paysage.first %>
+        <% if landscape_photo&.image&.attached? %>
+          <%= image_tag landscape_photo.image,
+              alt: landscape_photo.alt_text,
+              class: "about-work" %>
+        <% end %>
+        <p class="about-label">Photographie paysage</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MES ASPIRATIONS -->
+  <div class="about-dark">
+    <h2 class="about-h2">Mes aspirations</h2>
+    <p class="about-text">Mon rêve est de couvrir des événements sportifs internationaux, de raconter l'histoire des athlètes qui repoussent leurs limites. J'aimerais également développer des projets documentaires sur les paysages bretons et atlantiques, pour montrer la beauté brute de notre région.</p>
+    <p class="about-text">À long terme, j'envisage d'organiser des expositions photo alliant sport et nature, pour démontrer que ces deux univers partagent la même quête d'excellence et de dépassement de soi.</p>
+  </div>
+
+  <div class="about-gear">
+    <h2 class="about-h2">Matériel</h2>
+    <div class="about-gear-grid">
+
+      <div class="about-gear-item">
+        <%= image_tag "materiels/sony_A7C_boitier.webp", alt: "Sony A7C" %>
+        <span>Sony A7C</span>
+      </div>
+
+      <div class="about-gear-item">
+        <%= image_tag "materiels/objectif_tamron.jpg", alt: "Tamron 70-180mm" %>
+        <span>Tamron 70-180mm f/2.8</span>
+      </div>
+
+      <div class="about-gear-item">
+        <%= image_tag "materiels/boitier_avant.webp", alt: "Sony A7C" %>
+        <span>Sony A7C</span>
+      </div>
+
+      <div class="about-gear-item">
+        <%= image_tag "materiels/drone2.png", alt: "DJI Mavic" %>
+        <span>DJI Mavic</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- POURQUOI J'AIME TRAVAILLER -->
+  <div class="about-section">
+    <h2 class="about-h2">Pourquoi j'aime travailler avec vous</h2>
+    <p class="about-text">Chaque collaboration est une rencontre humaine unique. Ce que j'apprécie le plus, c'est d'écouter vos histoires, comprendre votre vision et la traduire en images.</p>
+    <p class="about-text">J'aime cette dynamique de co-création, où mes compétences techniques rencontrent votre passion. Ensemble, nous créons des visuels qui portent un message et créent une connexion émotionnelle.</p>
+    <p class="about-text">Mon objectif n'est pas simplement de livrer des photos, mais de construire une relation de confiance où chacun se sent compris et valorisé dans le processus créatif.</p>
+  </div>
+
+  <!-- BOUTON CTA -->
+  <div class="about-cta">
+    <a href="/contact" class="about-btn">Travaillons ensemble</a>
+  </div>
+
+</div>

@@ -1,2 +1,141 @@
-<h1>Pages#home</h1>
-<p>Find me in app/views/pages/home.html.erb</p>
+<div class="banner" data-controller="slider">
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+
+  <div class="slides">
+    <% Photo.slider.each_with_index do |photo, index| %>
+    <!-- ↑ Affiche SEULEMENT les photos avec category: "slider" -->
+      <div class="slide <%= 'active' if index == 0 %>" data-slider-target="slide">
+        <% if photo.image.attached? %>
+          <%= image_tag photo.image,
+              alt: photo.alt_text,
+              title: photo.title,
+              loading: index == 0 ? "eager" : "lazy"%>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="counter">
+    <div class="item active" data-slider-target="item">
+      <span class="num">01</span>
+      <div class="bar-container">
+        <div class="bar"></div>
+      </div>
+    </div>
+    <div class="item" data-slider-target="item">
+      <span class="num">02</span>
+      <div class="bar-container">
+        <div class="bar"></div>
+      </div>
+    </div>
+    <div class="item" data-slider-target="item">
+      <span class="num">03</span>
+      <div class="bar-container">
+        <div class="bar"></div>
+      </div>
+    </div>
+    <div class="item" data-slider-target="item">
+      <span class="num">04</span>
+      <div class="bar-container">
+        <div class="bar"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<section class="profile-section">
+  <div class="profile-container">
+
+    <!-- Photo -->
+    <div class="profile-image">
+      <% profile_photo = Photo.profile.first %>
+      <% if profile_photo&.image&.attached? %>
+        <%= image_tag profile_photo.image,
+            alt: profile_photo.alt_text,
+            title: profile_photo.title %>
+      <% end %>
+    </div>
+
+    <!-- Contenu texte -->
+    <div class="profile-content">
+      <h2 class="profile-title">VOICI YACINE</h2>
+
+      <p class="profile-text">
+        Yacine est un photographe d'art. Il raconte des histoires et utilise les émotions pour créer une œuvre d'art.
+      </p>
+
+      <p class="profile-text">
+        Yacine fusionne modèles, nature et paysages, créant des images éthérées d'une grande beauté. Il utilise son appareil photo pour donner vie à des instants – des moments vécus comme ceux à venir. Il puise son inspiration dans la vie, les gens et la nature.
+      </p>
+
+      <p class="profile-text">
+        La magie n'opère que lorsque nous sommes connectés. Yacine souhaite que chacun puisse se reconnaître dans ses œuvres et découvrir les univers inédits qu'il crée.
+      </p>
+
+      <div class="profile-buttons">
+        <%= link_to "À PROPOS", about_path, class: "profile-btn" %>
+        <%= link_to "CONTACT",  contact_path, class: "profile-btn" %>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Portfolio Gallery - HOMEPAGE -->
+<div class="home-gallery">
+  <div class="container">
+    <h2 class="home-gallery__title">Portfolio</h2>
+
+    <!-- Paysage -->
+    <div class="home-gallery__category">
+      <h3 class="home-gallery__subtitle">Paysage</h3>
+      <div class="home-gallery__grid">
+        <% @paysage_photos.each do |photo| %>
+          <% if photo.image.attached? %>
+            <%= image_tag photo.image,
+                alt: photo.alt_text,
+                title: photo.title,
+                class: "home-gallery__img",
+                loading: "lazy" %>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Sport -->
+    <div class="home-gallery__category">
+      <h3 class="home-gallery__subtitle">Sport</h3>
+      <div class="home-gallery__grid">
+        <% @sport_photos.each do |photo| %>
+          <% if photo.image.attached? %>
+            <%= image_tag photo.image,
+                alt: photo.alt_text,
+                title: photo.title,
+                class: "home-gallery__img",
+                loading: "lazy" %>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+
+    <%= link_to "Voir tout le portfolio", portfolio_path, class: "home-gallery__btn" %>
+  </div>
+</div>
+
+<!-- Call to Action -->
+<div class="cta-section">
+  <div class="container">
+    <div class="cta-content">
+      <h2 class="cta-title">Prêt à capturer vos moments ?</h2>
+      <p class="cta-text">Contactez-moi pour discuter de votre projet photo</p>
+      <div class="cta-buttons">
+        <%= link_to "RÉSERVER UNE SÉANCE", contact_path, class: "cta-btn cta-btn--primary" %>
+        <%= link_to "VOIR LE PORTFOLIO", portfolio_path, class: "cta-btn cta-btn--secondary" %>
+      </div>
+    </div>
+  </div>
+</div>
